@@ -2,12 +2,6 @@
 
 import { motion } from 'framer-motion'
 import {
-  Wrench,
-  Car,
-  Gauge,
-  SprayCan,
-  Wind,
-  ClipboardCheck,
   Clock,
   Phone,
   ArrowRight,
@@ -23,14 +17,13 @@ const fadeUp = {
   viewport: { once: true },
 }
 
-// Placeholder service list — generic auto-repair garage offerings, edit once the client confirms their actual service menu.
 const services = [
-  { icon: Wrench, title: 'เปลี่ยนถ่ายน้ำมันเครื่อง', desc: 'บริการเช็กและเปลี่ยนถ่ายน้ำมันเครื่องตามระยะ ด้วยน้ำมันคุณภาพ' },
-  { icon: Gauge, title: 'เช็คช่วงล่าง', desc: 'ตรวจเช็คระบบช่วงล่าง โช้คอัพ ลูกหมาก เพื่อการขับขี่ที่ปลอดภัย' },
-  { icon: Car, title: 'ซ่อมเครื่องยนต์', desc: 'วิเคราะห์และซ่อมเครื่องยนต์โดยช่างผู้มีประสบการณ์' },
-  { icon: SprayCan, title: 'ซ่อมสีและตัวถัง', desc: 'งานเคาะ พ่นสี ซ่อมตัวถังให้กลับมาสวยเหมือนใหม่' },
-  { icon: Wind, title: 'ระบบแอร์รถยนต์', desc: 'ตรวจเช็คและซ่อมระบบแอร์ให้เย็นฉ่ำทุกการเดินทาง' },
-  { icon: ClipboardCheck, title: 'เช็คระยะตามคู่มือ', desc: 'บริการเช็คระยะตามกำหนดของผู้ผลิตรถยนต์' },
+  { photo: '/brand/photos/genuine-parts.jpg', title: 'เปลี่ยนถ่ายน้ำมันเครื่อง', desc: 'บริการเช็กและเปลี่ยนถ่ายน้ำมันเครื่องตามระยะ ด้วยน้ำมันคุณภาพ' },
+  { photo: '/brand/photos/bay-lift-service.jpg', title: 'เช็คช่วงล่าง', desc: 'ตรวจเช็คระบบช่วงล่าง โช้คอัพ ลูกหมาก เพื่อการขับขี่ที่ปลอดภัย' },
+  { photo: '/brand/photos/hero-bg-engine.jpg', title: 'ซ่อมเครื่องยนต์', desc: 'วิเคราะห์และซ่อมเครื่องยนต์โดยช่างผู้มีประสบการณ์' },
+  { photo: '/brand/photos/disassembly-parts.jpg', title: 'ซ่อมสีและตัวถัง', desc: 'งานเคาะ พ่นสี ซ่อมตัวถังให้กลับมาสวยเหมือนใหม่' },
+  { photo: '/brand/photos/storefront-day.jpg', title: 'ระบบแอร์รถยนต์', desc: 'ตรวจเช็คและซ่อมระบบแอร์ให้เย็นฉ่ำทุกการเดินทาง' },
+  { photo: '/brand/photos/bay-wheel-rack.jpg', title: 'เช็คระยะตามคู่มือ', desc: 'บริการเช็คระยะตามกำหนดของผู้ผลิตรถยนต์' },
 ]
 
 export default function HomePage() {
@@ -80,7 +73,7 @@ export default function HomePage() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="mt-6 text-lg text-stone-100 max-w-xl mx-auto leading-relaxed [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]"
           >
-            X Garage บริการซ่อมบำรุงรถยนต์ครบวงจร ตรวจเช็ค แก้ไข ซ่อมแซม
+            X Garages บริการซ่อมบำรุงรถยนต์ครบวงจร ตรวจเช็ค แก้ไข ซ่อมแซม
             โดยทีมช่างที่มีประสบการณ์ ใส่ใจทุกรายละเอียดเหมือนรถของเราเอง
           </motion.p>
 
@@ -128,23 +121,26 @@ export default function HomePage() {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s, i) => {
-              const Icon = s.icon
-              return (
-                <motion.div
-                  key={s.title}
-                  {...fadeUp}
-                  transition={{ duration: 0.5, delay: i * 0.05 }}
-                  className="bg-stone-900/60 border border-stone-800 rounded-2xl p-6 hover:border-primary-500/40 transition-colors"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-primary-500/10 border border-primary-500/25 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5 text-primary-400" />
-                  </div>
+            {services.map((s, i) => (
+              <motion.div
+                key={s.title}
+                {...fadeUp}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                className="group relative isolate overflow-hidden rounded-2xl border border-stone-800 hover:border-primary-500/40 transition-colors min-h-[230px] flex flex-col justify-end"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.photo}
+                  alt=""
+                  className="absolute inset-0 -z-10 w-full h-full object-cover blur-[2px] scale-110 group-hover:scale-100 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-stone-950 via-stone-950/85 to-stone-950/40" />
+                <div className="relative p-6">
                   <h3 className="text-white font-semibold mb-1.5">{s.title}</h3>
-                  <p className="text-stone-400 text-sm leading-relaxed">{s.desc}</p>
-                </motion.div>
-              )
-            })}
+                  <p className="text-stone-300 text-sm leading-relaxed">{s.desc}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -153,7 +149,7 @@ export default function HomePage() {
       <section id="about" className="relative py-20 px-6 bg-stone-900/30 border-y border-stone-800/70">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
-            <h2 className="text-3xl font-bold text-white mb-4">ทำไมต้อง X Garage</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">ทำไมต้อง X Garages</h2>
             <p className="text-stone-400 leading-relaxed mb-6">
               เราเป็นอู่ซ่อมรถที่เน้นความซื่อสัตย์และความโปร่งใส แจ้งราคาและอาการเสียก่อนลงมือซ่อมทุกครั้ง
               พร้อมติดตามผลหลังการซ่อมเพื่อความสบายใจของลูกค้า
@@ -179,12 +175,11 @@ export default function HomePage() {
           >
             <div className="flex items-center gap-3 mb-5">
               <Clock className="w-5 h-5 text-primary-400" />
-              <h3 className="text-white font-semibold">เวลาทำการ (placeholder)</h3>
+              <h3 className="text-white font-semibold">เวลาทำการ</h3>
             </div>
             <div className="space-y-2 text-sm">
               {[
-                ['จันทร์ - เสาร์', '08:30 - 18:00 น.'],
-                ['อาทิตย์', 'หยุด'],
+                ['ทุกวัน', '08:30 - 18:00 น.'],
               ].map(([day, time]) => (
                 <div key={day} className="flex items-center justify-between py-2 border-b border-stone-800 last:border-0">
                   <span className="text-stone-400">{day}</span>
@@ -192,8 +187,8 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <p className="text-stone-500 text-xs mt-4">
-              * เวลาทำการเป็นข้อมูลตัวอย่าง รอข้อมูลจริงจากทางร้าน
+            <p className="text-red-400 text-xs mt-4">
+              * กรุณาติดต่อทางร้านอีกครั้งเพื่อยืนยันเวลานัดหมาย
             </p>
           </motion.div>
         </div>
@@ -205,13 +200,13 @@ export default function HomePage() {
           <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-bold text-white">บรรยากาศอู่</h2>
             <p className="mt-3 text-stone-400 max-w-xl mx-auto">
-              ภาพจริงจากหน้าร้านและงานซ่อมประจำวันของทีมช่าง X Garage
+              ภาพจริงจากหน้าร้านและงานซ่อมประจำวันของทีมช่าง X Garages
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { src: '/brand/photos/storefront-night.jpg', alt: 'หน้าร้าน X Garage ยามค่ำคืน', caption: 'หน้าร้าน' },
+              { src: '/brand/photos/storefront-night.jpg', alt: 'หน้าร้าน X Garages ยามค่ำคืน', caption: 'หน้าร้าน' },
               { src: '/brand/photos/bay-lift-service.jpg', alt: 'ยกรถเช็คช่วงล่าง', caption: 'ยกรถเช็คช่วงล่าง' },
               { src: '/brand/photos/bay-wheel-rack.jpg', alt: 'คลังยางและล้อแม็ก', caption: 'คลังยาง/ล้อแม็ก' },
               { src: '/brand/photos/genuine-parts.jpg', alt: 'อะไหล่แท้ที่ใช้ในการซ่อม', caption: 'อะไหล่แท้ทุกชิ้น' },
@@ -242,7 +237,7 @@ export default function HomePage() {
           <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="text-center mb-10">
             <h2 className="text-3xl font-bold text-white">แผนที่ร้าน</h2>
             <p className="mt-3 text-stone-400">
-              เสรีไทยซอย 4 แขวงบึงกุ่ม เขตบึงกุ่ม กรุงเทพมหานคร 10240
+              ปากซอยเสรีไทย 4 แขวงคลองกุ่ม เขตบึงกุ่ม กรุงเทพมหานคร 10240
             </p>
           </motion.div>
 
@@ -252,8 +247,8 @@ export default function HomePage() {
             className="rounded-2xl overflow-hidden border border-stone-800"
           >
             <iframe
-              title="X Garage — เสรีไทยซอย 4 บึงกุ่ม"
-              src="https://www.google.com/maps?q=13.776203,100.661228&output=embed"
+              title="X Garages — ปากซอยเสรีไทย 4 บึงกุ่ม"
+              src="https://www.google.com/maps?q=13.775311,100.659340&output=embed"
               width="100%"
               height="420"
               style={{ border: 0 }}

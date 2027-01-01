@@ -18,11 +18,13 @@ const socialLinks = [
     icon: FacebookIcon,
     label: 'Facebook',
     href: 'https://www.facebook.com/xgarages/',
+    color: 'text-[#1877F2]',
   },
   {
     icon: LineIcon,
     label: 'Add LINE OA',
     href: 'https://line.me/R/ti/p/@750mtppq',
+    color: 'text-[#06C755]',
   },
 ]
 
@@ -31,8 +33,8 @@ const contactInfo = [
   { icon: Phone, text: '094-249-4880', href: 'tel:+66942494880' },
   {
     icon: MapPin,
-    text: 'X Garage',
-    text2: 'เสรีไทยซอย 4 แขวงบึงกุ่ม เขตบึงกุ่ม กรุงเทพฯ 10240',
+    text: 'X Garages',
+    text2: 'ปากซอยเสรีไทย 4 แขวงคลองกุ่ม เขตบึงกุ่ม กรุงเทพฯ 10240',
     href: '/#location',
   },
 ]
@@ -68,12 +70,12 @@ export function SiteFooter() {
               className="flex items-center gap-2.5"
             >
               <img
-                src="/brand/logo.jpg"
-                alt="X Garage"
-                className="h-9 w-auto rounded-md bg-white p-0.5"
+                src="/brand/logo.png"
+                alt="X Garages"
+                className="h-9 w-auto"
               />
             </motion.button>
-            <p className="text-stone-400 text-sm leading-relaxed max-w-sm">
+            <p className="text-stone-400 text-base leading-relaxed max-w-sm">
               ศูนย์บริการซ่อมรถยนต์ครบวงจร ดูแลรถของคุณด้วยทีมช่างมืออาชีพ
             </p>
             <div className="flex items-center gap-1.5 pt-1">
@@ -86,9 +88,9 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="p-2 rounded-lg text-stone-400 hover:text-primary-400 hover:bg-stone-800/60 transition-all"
+                    className={`p-2 rounded-lg hover:bg-stone-800/60 transition-all ${social.color}`}
                   >
-                    <Icon className="w-[18px] h-[18px]" />
+                    <Icon className="w-6 h-6" />
                   </a>
                 )
               })}
@@ -99,7 +101,7 @@ export function SiteFooter() {
             <h3 className="text-sm font-semibold text-white">เมนู</h3>
             <ul className="space-y-2">
               {navLinks.map((link) => (
-                <motion.li key={link.href} whileHover={{ x: 5 }} className="text-stone-400 hover:text-primary-400 text-sm transition-colors">
+                <motion.li key={link.href} whileHover={{ x: 5 }} className="text-stone-400 hover:text-primary-400 text-base transition-colors">
                   <a href={link.href}>{link.label}</a>
                 </motion.li>
               ))}
@@ -119,7 +121,7 @@ export function SiteFooter() {
                     className="flex items-start gap-3 text-stone-400 hover:text-primary-400 transition-colors group"
                   >
                     <Icon className="w-4 h-4 group-hover:text-primary-400 shrink-0 mt-0.5" />
-                    <span className="text-sm">
+                    <span className="text-base">
                       {contact.text}
                       {'text2' in contact && contact.text2 && <><br />{contact.text2}</>}
                     </span>
@@ -135,7 +137,7 @@ export function SiteFooter() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-10 pt-6 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
-          <p className="text-stone-500 text-sm">© {new Date().getFullYear()} X Garage</p>
+          <p className="text-stone-500 text-sm">© {new Date().getFullYear()} X Garages</p>
         </motion.div>
       </div>
 

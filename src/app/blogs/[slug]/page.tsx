@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
   return {
-    title: `${post.title} — X Garage ผลงาน`,
+    title: `${post.title} — X Garages ผลงาน`,
     description: post.excerpt,
     openGraph: {
       title: post.title,
