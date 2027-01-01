@@ -1,0 +1,245 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import {
+  Wrench,
+  Car,
+  Gauge,
+  SprayCan,
+  Wind,
+  ClipboardCheck,
+  Clock,
+  Phone,
+  MessageCircle,
+  ArrowRight,
+  ShieldCheck,
+} from 'lucide-react'
+import { NavBar } from '@/components/NavBar'
+import { SiteFooter } from '@/components/SiteFooter'
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+}
+
+// Placeholder service list — generic auto-repair garage offerings, edit once the client confirms their actual service menu.
+const services = [
+  { icon: Wrench, title: 'เปลี่ยนถ่ายน้ำมันเครื่อง', desc: 'บริการเช็กและเปลี่ยนถ่ายน้ำมันเครื่องตามระยะ ด้วยน้ำมันคุณภาพ' },
+  { icon: Gauge, title: 'เช็คช่วงล่าง', desc: 'ตรวจเช็คระบบช่วงล่าง โช้คอัพ ลูกหมาก เพื่อการขับขี่ที่ปลอดภัย' },
+  { icon: Car, title: 'ซ่อมเครื่องยนต์', desc: 'วิเคราะห์และซ่อมเครื่องยนต์โดยช่างผู้มีประสบการณ์' },
+  { icon: SprayCan, title: 'ซ่อมสีและตัวถัง', desc: 'งานเคาะ พ่นสี ซ่อมตัวถังให้กลับมาสวยเหมือนใหม่' },
+  { icon: Wind, title: 'ระบบแอร์รถยนต์', desc: 'ตรวจเช็คและซ่อมระบบแอร์ให้เย็นฉ่ำทุกการเดินทาง' },
+  { icon: ClipboardCheck, title: 'เช็คระยะตามคู่มือ', desc: 'บริการเช็คระยะตามกำหนดของผู้ผลิตรถยนต์' },
+]
+
+export default function HomePage() {
+  return (
+    <main className="min-h-screen w-full overflow-x-clip bg-stone-950">
+      <NavBar />
+
+      {/* Hero */}
+      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-16 overflow-hidden">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute top-24 left-4 sm:left-16 w-80 h-80 bg-primary-600 rounded-full blur-3xl opacity-15 animate-pulse" />
+          <div className="absolute top-48 right-4 sm:right-16 w-80 h-80 bg-amber-400 rounded-full blur-3xl opacity-10 animate-pulse" style={{ animationDelay: '2s' }} />
+          <div className="absolute inset-0 bg-mesh opacity-25" />
+        </div>
+
+        <div className="max-w-3xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 bg-primary-500/10 border border-primary-500/25 text-primary-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-7"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-primary-400 animate-pulse" />
+            ศูนย์บริการซ่อมรถยนต์ครบวงจร
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight tracking-tight"
+          >
+            ดูแลรถของคุณ{' '}
+            <span className="bg-gradient-to-r from-primary-400 to-amber-300 bg-clip-text text-transparent">
+              ด้วยทีมช่างมืออาชีพ
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-6 text-lg text-stone-400 max-w-xl mx-auto leading-relaxed"
+          >
+            Xgarage บริการซ่อมบำรุงรถยนต์ครบวงจร ตรวจเช็ค แก้ไข ซ่อมแซม
+            โดยทีมช่างที่มีประสบการณ์ ใส่ใจทุกรายละเอียดเหมือนรถของเราเอง
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.45 }}
+            className="mt-9 flex flex-wrap items-center justify-center gap-3"
+          >
+            <a
+              href="/contact-us"
+              className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-primary-500/20 hover:shadow-primary-500/40 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              ติดต่อนัดหมาย
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="tel:+66000000000"
+              className="inline-flex items-center gap-2 border border-stone-700 hover:border-primary-500/60 text-stone-200 font-semibold px-6 py-3 rounded-xl hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <Phone className="w-4 h-4" />
+              โทรหาเรา (placeholder)
+            </a>
+            <a
+              href="https://line.me/R/ti/p/@PLACEHOLDER"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-stone-700 hover:border-primary-500/60 text-stone-200 font-semibold px-6 py-3 rounded-xl hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Add LINE OA (placeholder)
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services / What we do */}
+      <section id="services" className="relative py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="text-center mb-14">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white">บริการของเรา</h2>
+            <p className="mt-3 text-stone-400 max-w-xl mx-auto">
+              ครอบคลุมงานซ่อมบำรุงรถยนต์ทุกประเภท ด้วยอุปกรณ์มาตรฐานและช่างที่ไว้ใจได้
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((s, i) => {
+              const Icon = s.icon
+              return (
+                <motion.div
+                  key={s.title}
+                  {...fadeUp}
+                  transition={{ duration: 0.5, delay: i * 0.05 }}
+                  className="bg-stone-900/60 border border-stone-800 rounded-2xl p-6 hover:border-primary-500/40 transition-colors"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-primary-500/10 border border-primary-500/25 flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5 text-primary-400" />
+                  </div>
+                  <h3 className="text-white font-semibold mb-1.5">{s.title}</h3>
+                  <p className="text-stone-400 text-sm leading-relaxed">{s.desc}</p>
+                </motion.div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* About / why us */}
+      <section id="about" className="relative py-20 px-6 bg-stone-900/30 border-y border-stone-800/70">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
+            <h2 className="text-3xl font-bold text-white mb-4">ทำไมต้อง Xgarage</h2>
+            <p className="text-stone-400 leading-relaxed mb-6">
+              เราเป็นอู่ซ่อมรถที่เน้นความซื่อสัตย์และความโปร่งใส แจ้งราคาและอาการเสียก่อนลงมือซ่อมทุกครั้ง
+              พร้อมติดตามผลหลังการซ่อมเพื่อความสบายใจของลูกค้า
+            </p>
+            <ul className="space-y-3">
+              {[
+                'แจ้งราคาชัดเจนก่อนซ่อมทุกครั้ง',
+                'ช่างมีประสบการณ์ตรงรุ่นรถ',
+                'รับประกันงานซ่อมทุกรายการ',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-stone-300">
+                  <ShieldCheck className="w-5 h-5 text-primary-400 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="bg-stone-900/60 border border-stone-800 rounded-2xl p-7"
+          >
+            <div className="flex items-center gap-3 mb-5">
+              <Clock className="w-5 h-5 text-primary-400" />
+              <h3 className="text-white font-semibold">เวลาทำการ (placeholder)</h3>
+            </div>
+            <div className="space-y-2 text-sm">
+              {[
+                ['จันทร์ - เสาร์', '08:30 - 18:00 น.'],
+                ['อาทิตย์', 'หยุด'],
+              ].map(([day, time]) => (
+                <div key={day} className="flex items-center justify-between py-2 border-b border-stone-800 last:border-0">
+                  <span className="text-stone-400">{day}</span>
+                  <span className="text-stone-200 font-medium">{time}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-stone-500 text-xs mt-4">
+              * เวลาทำการเป็นข้อมูลตัวอย่าง รอข้อมูลจริงจากทางร้าน
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Location / Map */}
+      <section id="location" className="relative py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-white">แผนที่ร้าน</h2>
+            <p className="mt-3 text-stone-400">
+              เสรีไทยซอย 4 แขวงบึงกุ่ม เขตบึงกุ่ม กรุงเทพมหานคร 10240
+            </p>
+          </motion.div>
+
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="rounded-2xl overflow-hidden border border-stone-800"
+          >
+            <iframe
+              title="Xgarage — เสรีไทยซอย 4 บึงกุ่ม"
+              src="https://www.google.com/maps?q=13.776203,100.661228&output=embed"
+              width="100%"
+              height="420"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Blog teaser */}
+      <section className="relative py-20 px-6 bg-stone-900/30 border-y border-stone-800/70">
+        <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-white mb-4">ผลงานที่ผ่านมา</h2>
+          <p className="text-stone-400 leading-relaxed mb-7">
+            ติดตามเคสงานซ่อมและเรื่องราวของเราได้ที่หน้าบทความ
+          </p>
+          <a
+            href="/blogs"
+            className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-500 text-white font-semibold px-6 py-3 rounded-xl transition-all"
+          >
+            ดูบทความทั้งหมด
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </motion.div>
+      </section>
+
+      <SiteFooter />
+    </main>
+  )
+}
