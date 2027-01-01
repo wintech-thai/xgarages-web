@@ -3,21 +3,35 @@
 import { useRouter, usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin } from 'lucide-react'
+import { LineIcon } from '@/components/icons/LineIcon'
+import { FacebookIcon } from '@/components/icons/FacebookIcon'
 
 const navLinks = [
   { label: 'บริการของเรา', href: '/#services' },
   { label: 'เกี่ยวกับเรา', href: '/#about' },
   { label: 'แผนที่', href: '/#location' },
-  { label: 'บทความ', href: '/blogs' },
+  { label: 'ผลงาน', href: '/blogs' },
 ]
 
-// Placeholder contact info — swap for the real shop's details once the client supplies them.
+const socialLinks = [
+  {
+    icon: FacebookIcon,
+    label: 'Facebook',
+    href: 'https://www.facebook.com/xgarages/',
+  },
+  {
+    icon: LineIcon,
+    label: 'Add LINE OA',
+    href: 'https://line.me/R/ti/p/@750mtppq',
+  },
+]
+
 const contactInfo = [
   { icon: Mail, text: 'contact@x-garages.com', href: 'mailto:contact@x-garages.com' },
-  { icon: Phone, text: '08X-XXX-XXXX (placeholder)', href: 'tel:+66000000000' },
+  { icon: Phone, text: '094-249-4880', href: 'tel:+66942494880' },
   {
     icon: MapPin,
-    text: 'Xgarage',
+    text: 'X Garage',
     text2: 'เสรีไทยซอย 4 แขวงบึงกุ่ม เขตบึงกุ่ม กรุงเทพฯ 10240',
     href: '/#location',
   },
@@ -55,13 +69,30 @@ export function SiteFooter() {
             >
               <img
                 src="/brand/logo.jpg"
-                alt="Xgarage"
+                alt="X Garage"
                 className="h-9 w-auto rounded-md bg-white p-0.5"
               />
             </motion.button>
             <p className="text-stone-400 text-sm leading-relaxed max-w-sm">
               ศูนย์บริการซ่อมรถยนต์ครบวงจร ดูแลรถของคุณด้วยทีมช่างมืออาชีพ
             </p>
+            <div className="flex items-center gap-1.5 pt-1">
+              {socialLinks.map((social) => {
+                const Icon = social.icon
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="p-2 rounded-lg text-stone-400 hover:text-primary-400 hover:bg-stone-800/60 transition-all"
+                  >
+                    <Icon className="w-[18px] h-[18px]" />
+                  </a>
+                )
+              })}
+            </div>
           </motion.div>
 
           <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="space-y-3">
@@ -104,7 +135,7 @@ export function SiteFooter() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-10 pt-6 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
-          <p className="text-stone-500 text-sm">© {new Date().getFullYear()} Xgarage</p>
+          <p className="text-stone-500 text-sm">© {new Date().getFullYear()} X Garage</p>
         </motion.div>
       </div>
 

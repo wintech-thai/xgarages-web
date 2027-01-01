@@ -10,12 +10,12 @@ import {
   ClipboardCheck,
   Clock,
   Phone,
-  MessageCircle,
   ArrowRight,
   ShieldCheck,
 } from 'lucide-react'
 import { NavBar } from '@/components/NavBar'
 import { SiteFooter } from '@/components/SiteFooter'
+import { LineIcon } from '@/components/icons/LineIcon'
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -39,11 +39,16 @@ export default function HomePage() {
       <NavBar />
 
       {/* Hero */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-16 overflow-hidden">
+      <section className="relative isolate min-h-screen flex flex-col items-center justify-center px-6 pt-28 pb-16 overflow-hidden">
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute top-24 left-4 sm:left-16 w-80 h-80 bg-primary-600 rounded-full blur-3xl opacity-15 animate-pulse" />
-          <div className="absolute top-48 right-4 sm:right-16 w-80 h-80 bg-amber-400 rounded-full blur-3xl opacity-10 animate-pulse" style={{ animationDelay: '2s' }} />
-          <div className="absolute inset-0 bg-mesh opacity-25" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/photos/hero-bg-engine.jpg"
+            alt=""
+            className="w-full h-full object-cover blur-sm scale-110"
+          />
+          <div className="absolute inset-0 bg-stone-950/45" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-stone-950 to-transparent" />
         </div>
 
         <div className="max-w-3xl mx-auto text-center">
@@ -73,9 +78,9 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-6 text-lg text-stone-400 max-w-xl mx-auto leading-relaxed"
+            className="mt-6 text-lg text-stone-100 max-w-xl mx-auto leading-relaxed [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]"
           >
-            Xgarage บริการซ่อมบำรุงรถยนต์ครบวงจร ตรวจเช็ค แก้ไข ซ่อมแซม
+            X Garage บริการซ่อมบำรุงรถยนต์ครบวงจร ตรวจเช็ค แก้ไข ซ่อมแซม
             โดยทีมช่างที่มีประสบการณ์ ใส่ใจทุกรายละเอียดเหมือนรถของเราเอง
           </motion.p>
 
@@ -93,20 +98,20 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="tel:+66000000000"
+              href="tel:+66942494880"
               className="inline-flex items-center gap-2 border border-stone-700 hover:border-primary-500/60 text-stone-200 font-semibold px-6 py-3 rounded-xl hover:-translate-y-0.5 transition-all duration-300"
             >
               <Phone className="w-4 h-4" />
-              โทรหาเรา (placeholder)
+              094-249-4880
             </a>
             <a
-              href="https://line.me/R/ti/p/@PLACEHOLDER"
+              href="https://line.me/R/ti/p/@750mtppq"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-stone-700 hover:border-primary-500/60 text-stone-200 font-semibold px-6 py-3 rounded-xl hover:-translate-y-0.5 transition-all duration-300"
             >
-              <MessageCircle className="w-4 h-4" />
-              Add LINE OA (placeholder)
+              <LineIcon className="w-4 h-4" />
+              Add LINE OA
             </a>
           </motion.div>
         </div>
@@ -148,7 +153,7 @@ export default function HomePage() {
       <section id="about" className="relative py-20 px-6 bg-stone-900/30 border-y border-stone-800/70">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
-            <h2 className="text-3xl font-bold text-white mb-4">ทำไมต้อง Xgarage</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">ทำไมต้อง X Garage</h2>
             <p className="text-stone-400 leading-relaxed mb-6">
               เราเป็นอู่ซ่อมรถที่เน้นความซื่อสัตย์และความโปร่งใส แจ้งราคาและอาการเสียก่อนลงมือซ่อมทุกครั้ง
               พร้อมติดตามผลหลังการซ่อมเพื่อความสบายใจของลูกค้า
@@ -194,6 +199,43 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Photo gallery */}
+      <section className="relative py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="text-center mb-14">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white">บรรยากาศอู่</h2>
+            <p className="mt-3 text-stone-400 max-w-xl mx-auto">
+              ภาพจริงจากหน้าร้านและงานซ่อมประจำวันของทีมช่าง X Garage
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { src: '/brand/photos/storefront-night.jpg', alt: 'หน้าร้าน X Garage ยามค่ำคืน', caption: 'หน้าร้าน' },
+              { src: '/brand/photos/bay-lift-service.jpg', alt: 'ยกรถเช็คช่วงล่าง', caption: 'ยกรถเช็คช่วงล่าง' },
+              { src: '/brand/photos/bay-wheel-rack.jpg', alt: 'คลังยางและล้อแม็ก', caption: 'คลังยาง/ล้อแม็ก' },
+              { src: '/brand/photos/genuine-parts.jpg', alt: 'อะไหล่แท้ที่ใช้ในการซ่อม', caption: 'อะไหล่แท้ทุกชิ้น' },
+            ].map((photo, i) => (
+              <motion.div
+                key={photo.src}
+                {...fadeUp}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-stone-800"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/10 to-transparent" />
+                <p className="absolute bottom-3 left-3 right-3 text-sm font-medium text-white">{photo.caption}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Location / Map */}
       <section id="location" className="relative py-20 px-6">
         <div className="max-w-5xl mx-auto">
@@ -210,7 +252,7 @@ export default function HomePage() {
             className="rounded-2xl overflow-hidden border border-stone-800"
           >
             <iframe
-              title="Xgarage — เสรีไทยซอย 4 บึงกุ่ม"
+              title="X Garage — เสรีไทยซอย 4 บึงกุ่ม"
               src="https://www.google.com/maps?q=13.776203,100.661228&output=embed"
               width="100%"
               height="420"
@@ -227,13 +269,13 @@ export default function HomePage() {
         <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-4">ผลงานที่ผ่านมา</h2>
           <p className="text-stone-400 leading-relaxed mb-7">
-            ติดตามเคสงานซ่อมและเรื่องราวของเราได้ที่หน้าบทความ
+            ติดตามเคสงานซ่อมและเรื่องราวของเราได้ที่หน้าผลงาน
           </p>
           <a
             href="/blogs"
             className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-500 text-white font-semibold px-6 py-3 rounded-xl transition-all"
           >
-            ดูบทความทั้งหมด
+            ดูผลงานทั้งหมด
             <ArrowRight className="w-4 h-4" />
           </a>
         </motion.div>

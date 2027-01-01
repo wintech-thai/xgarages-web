@@ -4,12 +4,27 @@ import { useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
+import { LineIcon } from '@/components/icons/LineIcon'
+import { FacebookIcon } from '@/components/icons/FacebookIcon'
 
 const navLinks = [
   { label: 'บริการของเรา', href: '/#services' },
   { label: 'เกี่ยวกับเรา', href: '/#about' },
   { label: 'แผนที่', href: '/#location' },
-  { label: 'บทความ', href: '/blogs' },
+  { label: 'ผลงาน', href: '/blogs' },
+]
+
+const socialLinks = [
+  {
+    icon: FacebookIcon,
+    label: 'Facebook',
+    href: 'https://www.facebook.com/xgarages/',
+  },
+  {
+    icon: LineIcon,
+    label: 'Add LINE OA',
+    href: 'https://line.me/R/ti/p/@750mtppq',
+  },
 ]
 
 export function NavBar() {
@@ -46,7 +61,7 @@ export function NavBar() {
         >
           <img
             src="/brand/logo.jpg"
-            alt="Xgarage"
+            alt="X Garage"
             className="h-10 w-auto rounded-md bg-white p-0.5"
           />
         </motion.button>
@@ -64,16 +79,35 @@ export function NavBar() {
               </a>
             ))}
           </div>
-          <a
-            href="/contact-us"
-            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              pathname === '/contact-us'
-                ? 'border border-primary-500/60 bg-primary-500/10 text-primary-300'
-                : 'text-white bg-primary-600 hover:bg-primary-500'
-            }`}
-          >
-            ติดต่อเรา
-          </a>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              {socialLinks.map((social) => {
+                const Icon = social.icon
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="p-2 rounded-lg text-stone-400 hover:text-primary-400 hover:bg-stone-800/60 transition-all"
+                  >
+                    <Icon className="w-[18px] h-[18px]" />
+                  </a>
+                )
+              })}
+            </div>
+            <a
+              href="/contact-us"
+              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                pathname === '/contact-us'
+                  ? 'border border-primary-500/60 bg-primary-500/10 text-primary-300'
+                  : 'text-white bg-primary-600 hover:bg-primary-500'
+              }`}
+            >
+              ติดต่อเรา
+            </a>
+          </div>
         </div>
 
         <div className="md:hidden flex items-center gap-2 ml-auto">
@@ -108,6 +142,23 @@ export function NavBar() {
                   {link.label}
                 </a>
               ))}
+              <div className="flex items-center gap-1.5 px-4 pt-1">
+                {socialLinks.map((social) => {
+                  const Icon = social.icon
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="p-2 rounded-lg text-stone-400 hover:text-primary-400 hover:bg-stone-800/60 transition-all"
+                    >
+                      <Icon className="w-[18px] h-[18px]" />
+                    </a>
+                  )
+                })}
+              </div>
               <a
                 href="/contact-us"
                 onClick={() => setIsOpen(false)}

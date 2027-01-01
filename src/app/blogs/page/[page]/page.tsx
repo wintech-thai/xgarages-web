@@ -16,8 +16,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page } = await params;
   return {
-    title: `Xgarage บทความ — หน้า ${page}`,
-    description: "เรื่องราวและเคสงานซ่อมจาก Xgarage",
+    title: `X Garage ผลงาน — หน้า ${page}`,
+    description: "เรื่องราวและเคสงานซ่อมจาก X Garage",
   };
 }
 
@@ -42,17 +42,17 @@ export default async function BlogListPage({ params }: Props) {
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            X<span className="text-primary-400">-Garage</span>
+            X<span className="text-primary-400"> Garage</span>
             <br />
-            บทความ
+            ผลงาน
           </h1>
           <p className="text-stone-400 text-lg max-w-2xl mx-auto">
-            เรื่องราว เคสงานซ่อม และความรู้เรื่องรถยนต์จาก Xgarage
+            เรื่องราว เคสงานซ่อม และความรู้เรื่องรถยนต์จาก X Garage
           </p>
           <div className="flex items-center justify-center gap-8 mt-8">
             <div className="text-center">
               <div className="text-3xl font-bold text-white">{allPosts.length}</div>
-              <div className="text-stone-400 text-sm mt-1">บทความ</div>
+              <div className="text-stone-400 text-sm mt-1">ผลงาน</div>
             </div>
             <div className="w-px h-10 bg-stone-700" />
             <div className="text-center">
