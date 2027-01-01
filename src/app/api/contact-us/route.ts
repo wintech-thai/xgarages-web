@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
 
     const html = `
       <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 560px; margin: 0 auto;">
-        <h2 style="color: #1c1917;">New Contact Us message — Xgarage</h2>
+        <h2 style="color: #1c1917;">New Contact Us message — X Garages</h2>
         <p style="color: #78716c; font-size: 13px; margin-top: -8px;">Sent from <strong>${escapeHtml(fromDomain)}</strong></p>
         <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
           <tr><td style="padding: 8px 0; color: #78716c; width: 120px;">Name</td><td style="padding: 8px 0; color: #1c1917;">${escapeHtml(name)}</td></tr>

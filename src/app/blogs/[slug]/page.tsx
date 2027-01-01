@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
   return {
-    title: `${post.title} — Xgarage บทความ`,
+    title: `${post.title} — X Garages ผลงาน`,
     description: post.excerpt,
     openGraph: {
       title: post.title,
@@ -62,7 +62,7 @@ export default async function BlogPostPage({ params }: Props) {
           href="/blogs/page/1"
           className="inline-flex items-center gap-2 text-stone-400 hover:text-primary-400 text-sm mb-10 transition-colors"
         >
-          <ArrowLeft size={14} /> กลับไปหน้าบทความ
+          <ArrowLeft size={14} /> กลับไปหน้าผลงาน
         </Link>
 
         {/* Cover image */}
